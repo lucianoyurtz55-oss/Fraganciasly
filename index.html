@@ -3,57 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fraganciasly — Catálogo de Perfumes &amp; WhatsApp</title>
+  <title>Fraganciasly — Catálogo de Perfumes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             obsidian: '#0F1115',
-            charcoal: {
-              900: '#0F1115',
-              800: '#181B22',
-              700: '#252934',
-              600: '#555B68',
-            },
-            ivory: {
-              50: '#FAF9F6',
-              100: '#F3F0E8',
-              200: '#E6E2DA',
-              300: '#D4CEC2',
-            },
-            champagne: {
-              100: '#F7F0E1',
-              400: '#D5B676',
-              500: '#C5A059',
-              600: '#A4813E',
-            },
-            wa: {
-              500: '#25D366',
-              600: '#1DB954',
-            }
+            obsidianSoft: '#181B22',
+            marfil: '#FAF9F6',
+            champagne: '#C5A059',
+            champagneLight: '#E5CFA0',
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           }
         }
       }
     };
   </script>
   <style>
-    html {
-      scroll-behavior: smooth;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    body {
       background-color: #FAF9F6;
       color: #0F1115;
-    }
-    .font-display {
-      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -62,987 +40,644 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F3F0E8;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D4CEC2;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C5A059;
-    }
   </style>
 </head>
-<body class="bg-ivory-50 text-obsidian min-h-screen flex flex-col selection:bg-champagne-100 selection:text-obsidian">
+<body class="min-h-screen flex flex-col selection:bg-champagne/30 selection:text-obsidian">
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
+  <!-- Top Bar -->
+  <div class="bg-obsidian text-marfil/80 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-champagne"></span>
+        <span>Fraganciasly · Pedidos directos por WhatsApp</span>
+      </div>
+      <div class="flex items-center gap-4 text-champagneLight">
+        <span id="waNumberDisplay">WhatsApp: +54 9 11 2714-1219</span>
+      </div>
+    </div>
+  </div>
 
-  <!-- Top Utility Bar -->
-  <header class="sticky top-0 z-30 bg-obsidian text-ivory-50 border-b border-champagne-500/30 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Brand Identity -->
-      <a href="#top" onclick="resetAllFilters(event)" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-charcoal-800 border border-champagne-500/70 flex items-center justify-center text-champagne-400 group-hover:scale-105 transition-transform">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 3h4v2.5h-4V3zm-1.5 2.5h7l1.5 3.5V19a2 2 0 01-2 2H9a2 2 0 01-2-2V9l1.5-3.5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 12h9" />
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md text-marfil border-b border-champagne/20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full border border-champagne/60 flex items-center justify-center bg-obsidianSoft group-hover:border-champagne transition">
+          <svg class="w-4 h-4 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M9 3h6v3H9z" />
+            <path d="M12 6v3" />
+            <rect x="6" y="9" width="12" height="12" rx="3" />
+            <path d="M9.5 14h5" stroke-opacity="0.7" />
           </svg>
         </div>
         <div>
-          <span class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ivory-50 block leading-none">
-            Fragancias<span class="text-champagne-400 italic font-semibold">ly</span>
-          </span>
-          <span class="text-[10px] tracking-[0.2em] uppercase text-champagne-400/90 hidden xs:block mt-0.5">
-            Catálogo Oficial
-          </span>
+          <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-marfil">Fraganciasly</span>
+          <span class="hidden md:block text-[11px] uppercase tracking-[0.22em] text-champagne">Boutique de Perfumería</span>
         </div>
       </a>
 
-      <!-- Utility Actions -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Direct WhatsApp Chat Link -->
-        <a
-          href="https://wa.me/5491127141219?text=%C2%A1Hola%20*Fraganciasly*!%20Quisiera%20hacer%20una%20consulta%20sobre%20el%20cat%C3%A1logo."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-ivory-100 border border-champagne-500/25 text-xs font-medium transition"
-          title="Abrir chat directo con Fraganciasly"
-        >
-          <svg class="w-4 h-4 text-wa-500 fill-current" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-champagne text-obsidian hover:bg-champagneLight font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
-          <span>+54 9 11 2714-1219</span>
-        </a>
-
-        <!-- Price & Catalog Manager Button -->
-        <button
-          onclick="openManagerModal()"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-ivory-100 border border-champagne-500/30 text-xs font-medium transition active:scale-95"
-        >
-          <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-          </svg>
-          <span class="hidden sm:inline">Editar Precios / Catálogo</span>
-          <span class="sm:hidden">Editar</span>
-        </button>
-
-        <!-- Cart Button -->
-        <button
-          onclick="toggleCart(true)"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-obsidian font-semibold text-xs sm:text-sm shadow-sm transition active:scale-95"
-          aria-label="Abrir carrito"
-        >
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
-          </svg>
-          <span class="hidden sm:inline">Carrito</span>
-          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-champagne-400 text-xs font-bold">0</span>
+          <span>Carrito</span>
+          <span id="cartBadge" class="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full bg-obsidian text-champagne">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section id="top" class="bg-gradient-to-b from-ivory-100 to-ivory-50 border-b border-ivory-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne-100 border border-champagne-500/30 text-champagne-600 text-xs font-semibold tracking-wider uppercase mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-champagne-500"></span>
-            Fraganciasly • 174 Fragancias Seleccionadas
-          </div>
-          <h1 class="font-display text-4xl sm:text-5xl font-bold text-obsidian tracking-tight leading-[1.08]">
-            Fragancias<span class="text-champagne-600 italic">ly</span>
-          </h1>
-          <p class="mt-2.5 text-sm sm:text-base text-charcoal-600 leading-relaxed">
-            Perfumería de diseñador, alta perfumería árabe y creaciones nicho. Arma tu selección y coordina tu pedido directo por WhatsApp con <strong class="text-obsidian font-semibold">Fraganciasly</strong>.
-          </p>
-        </div>
-
-        <!-- Hero Quick Search -->
-        <div class="w-full lg:w-[400px]">
-          <label for="hero-search" class="sr-only">Buscar fragancia</label>
-          <div class="relative">
-            <svg class="w-4 h-4 text-charcoal-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-            </svg>
-            <input
-              type="text"
-              id="hero-search"
-              placeholder="Buscar perfume, marca o nota (ej. Khamrah, Yara, Sauvage)..."
-              class="w-full pl-10 pr-9 py-3 rounded-xl bg-white border border-ivory-200 text-sm text-obsidian placeholder:text-charcoal-600/60 shadow-xs focus:outline-none focus:border-champagne-500 focus:ring-2 focus:ring-champagne-500/20 transition"
-            />
-            <button
-              id="clear-search-btn"
-              onclick="clearSearch()"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-600 hover:text-obsidian p-1"
-              aria-label="Limpiar búsqueda"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
+  <!-- Hero Section -->
+  <section class="relative bg-obsidian text-marfil overflow-hidden border-b border-champagne/20">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.16),transparent_55%)] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative">
+      <div class="max-w-3xl">
+        <p class="text-xs uppercase tracking-[0.25em] text-champagne mb-3">Selección de Diseñador, Árabe y Nicho</p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-marfil">
+          Fraganciasly — <span class="italic text-champagneLight font-normal">Tu catálogo de alta perfumería</span>
+        </h1>
+        <p class="mt-4 text-marfil/75 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Explora las <strong class="text-marfil" id="heroCount">174</strong> fragancias disponibles, filtra por categoría, marca o género, arma tu pedido en el carrito y envíalo al instante por WhatsApp.
+        </p>
       </div>
 
-      <!-- Quick Category Filter Pills -->
-      <div class="mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills">
-        <button data-cat="Todos" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-ivory-50 border border-obsidian transition whitespace-nowrap">
-          Todos (174)
-        </button>
-        <button data-cat="Diseñador" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-700 border border-ivory-200 hover:border-champagne-500 transition whitespace-nowrap">
-          Diseñador
-        </button>
-        <button data-cat="Árabe" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-700 border border-ivory-200 hover:border-champagne-500 transition whitespace-nowrap">
-          Árabe
-        </button>
-        <button data-cat="Nicho" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-700 border border-ivory-200 hover:border-champagne-500 transition whitespace-nowrap">
-          Nicho
-        </button>
+      <!-- Search Bar -->
+      <div class="mt-7 max-w-2xl">
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-marfil/50 absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar por perfume, marca o referencia (ej. Khamrah, Sauvage, Yara, Creed)..."
+            class="w-full pl-12 pr-10 py-3.5 rounded-xl bg-obsidianSoft text-marfil placeholder-marfil/45 border border-white/15 focus:border-champagne focus:outline-none text-sm shadow-inner"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-3 text-marfil/50 hover:text-marfil text-xs px-2 py-1 cursor-pointer">Limpiar</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Secondary Filter & Sort Bar -->
-  <section class="sticky top-16 sm:top-20 z-20 bg-ivory-50/95 backdrop-blur-md border-b border-ivory-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-        <!-- Brand Filter -->
-        <select
-          id="brand-filter"
-          aria-label="Filtrar por marca"
-          class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-white border border-ivory-200 text-xs sm:text-sm text-obsidian focus:outline-none focus:border-champagne-500"
-        >
-          <option value="Todas">Todas las marcas</option>
-        </select>
-
-        <!-- Gender Filter -->
-        <select
-          id="gender-filter"
-          aria-label="Filtrar por género"
-          class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-white border border-ivory-200 text-xs sm:text-sm text-obsidian focus:outline-none focus:border-champagne-500"
-        >
-          <option value="Todos">Todos los géneros</option>
-          <option value="Masculino">Masculino</option>
-          <option value="Femenino">Femenino</option>
-          <option value="Unisex">Unisex</option>
-        </select>
-
-        <!-- Sort Dropdown -->
-        <select
-          id="sort-select"
-          aria-label="Ordenar perfumes"
-          class="w-full sm:w-auto px-3 py-2 rounded-xl bg-white border border-ivory-200 text-xs sm:text-sm text-obsidian focus:outline-none focus:border-champagne-500"
-        >
-          <option value="catalog">Orden: Catálogo (#1 – #174)</option>
-          <option value="name-asc">Nombre: A – Z</option>
-          <option value="price-asc">Precio: Menor a Mayor</option>
-          <option value="price-desc">Precio: Mayor a Menor</option>
-        </select>
+  <!-- Filters & Controls -->
+  <section class="bg-marfil border-b border-stone-200/90 sticky top-16 sm:top-20 z-20 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-category="Todas" class="cat-pill active shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-obsidian text-marfil transition cursor-pointer">Todas</button>
+        <button data-category="Diseñador" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:border-obsidian transition cursor-pointer">Diseñador</button>
+        <button data-category="Árabe" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:border-obsidian transition cursor-pointer">Árabe</button>
+        <button data-category="Nicho" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:border-obsidian transition cursor-pointer">Nicho</button>
+        <button data-category="Nicho / Lujo" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:border-obsidian transition cursor-pointer">Nicho / Lujo</button>
+        <button data-category="Árabe / Nicho" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:border-obsidian transition cursor-pointer">Árabe / Nicho</button>
       </div>
 
-      <div class="flex items-center gap-3 text-xs text-charcoal-600 ml-auto">
-        <span id="results-count" class="font-medium">Mostrando 174 de 174 fragancias</span>
-        <button
-          id="btn-clear-filters"
-          onclick="resetAllFilters()"
-          class="hidden text-champagne-600 hover:text-obsidian font-semibold underline underline-offset-2"
-        >
-          Limpiar filtros
-        </button>
+      <!-- Secondary Dropdowns & Results Summary -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="brandFilter" class="px-3 py-2 rounded-lg bg-white border border-stone-300 text-xs sm:text-sm text-stone-800 focus:border-obsidian focus:outline-none">
+            <option value="Todas">Todas las marcas</option>
+          </select>
+
+          <select id="genderFilter" class="px-3 py-2 rounded-lg bg-white border border-stone-300 text-xs sm:text-sm text-stone-800 focus:border-obsidian focus:outline-none">
+            <option value="Todos">Todos los géneros</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Unisex">Unisex</option>
+            <option value="Unisex / Masculino">Unisex / Masculino</option>
+            <option value="Unisex / Femenino">Unisex / Femenino</option>
+          </select>
+
+          <select id="sortSelect" class="px-3 py-2 rounded-lg bg-white border border-stone-300 text-xs sm:text-sm text-stone-800 focus:border-obsidian focus:outline-none">
+            <option value="catalog">Orden: Catálogo (#1 - #174)</option>
+            <option value="name-asc">Nombre (A - Z)</option>
+            <option value="brand-asc">Marca (A - Z)</option>
+            <option value="price-asc">Precio (Menor a mayor)</option>
+            <option value="price-desc">Precio (Mayor a menor)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs sm:text-sm text-stone-600">
+          <span id="resultsCount" class="font-medium">Mostrando 174 fragancias</span>
+          <button id="resetFiltersBtn" class="hidden text-obsidian underline hover:text-champagne font-medium cursor-pointer">Restablecer</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Catalog Grid -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-      <!-- Cards rendered dynamically -->
-    </div>
+  <!-- Catalog Grid -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div id="perfumeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
     <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-ivory-200 max-w-md mx-auto my-8">
-      <div class="w-12 h-12 rounded-full bg-champagne-100 text-champagne-600 flex items-center justify-center mx-auto mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-        </svg>
-      </div>
-      <h2 class="font-display text-2xl font-bold text-obsidian">Sin resultados</h2>
-      <p class="text-sm text-charcoal-600 mt-1">No hay perfumes que coincidan con los filtros actuales.</p>
-      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2.5 rounded-xl bg-obsidian text-ivory-50 text-xs sm:text-sm font-semibold hover:bg-charcoal-800 transition">
-        Restablecer catálogo
-      </button>
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-stone-200">
+      <p class="font-serif text-2xl text-obsidian">No encontramos fragancias con esos filtros</p>
+      <p class="text-sm text-stone-500 mt-1">Prueba con otro nombre, marca o restablece los filtros activos.</p>
+      <button id="emptyResetBtn" class="mt-4 px-5 py-2.5 rounded-full bg-obsidian text-marfil text-sm font-medium hover:bg-obsidianSoft transition cursor-pointer">Ver todas las fragancias</button>
     </div>
   </main>
 
-  <!-- Floating Mobile Cart Bar -->
-  <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-30 sm:hidden transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
-    <button
-      onclick="toggleCart(true)"
-      class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-obsidian text-ivory-50 border border-champagne-500/50 shadow-xl"
-    >
+  <!-- Floating Cart Bar (Mobile & Quick Access) -->
+  <div id="floatingCartBar" class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:left-auto z-30">
+    <button id="floatingCartBtn" class="w-full sm:w-auto flex items-center justify-between sm:justify-center gap-4 px-5 py-3.5 rounded-2xl sm:rounded-full bg-obsidian text-marfil border border-champagne/50 shadow-2xl hover:bg-obsidianSoft transition cursor-pointer">
       <div class="flex items-center gap-2.5">
-        <span id="mobile-cart-badge" class="w-6 h-6 rounded-full bg-champagne-500 text-obsidian font-bold text-xs flex items-center justify-center">0</span>
+        <span id="floatingCount" class="w-6 h-6 rounded-full bg-champagne text-obsidian text-xs font-bold flex items-center justify-center">0</span>
         <span class="text-sm font-semibold">Terminar pedido</span>
       </div>
-      <span id="mobile-cart-total" class="text-xs font-semibold text-champagne-400">Ver carrito →</span>
+      <span id="floatingTotal" class="text-sm font-bold text-champagneLight">$0</span>
+      <span class="text-xs uppercase tracking-wider text-champagne hidden sm:inline">Ver carrito →</span>
     </button>
   </div>
 
   <!-- Footer -->
-  <footer class="bg-obsidian text-ivory-100 border-t border-champagne-500/30 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-      <div class="text-center sm:text-left">
-        <span class="font-display text-2xl font-bold text-ivory-50">Fragancias<span class="text-champagne-400 italic">ly</span></span>
-        <p class="text-ivory-200/75 text-xs mt-1">
-          Catálogo interactivo de perfumería • Pedidos y consultas al +54 9 11 2714-1219.
-        </p>
+  <footer class="bg-obsidian text-marfil/75 border-t border-white/10 py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-serif text-xl text-marfil font-semibold">Fraganciasly</span>
+        <p class="text-marfil/55 mt-1">Catálogo interactivo con envío directo de pedidos a WhatsApp.</p>
       </div>
-      <a
-        href="https://wa.me/5491127141219"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-wa-600 hover:bg-wa-500 text-white font-semibold text-xs sm:text-sm transition"
-      >
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-        </svg>
-        WhatsApp Fraganciasly
-      </a>
+      <div class="text-center sm:text-right">
+        <p>WhatsApp de ventas: <strong class="text-champagneLight">+54 9 11 2714-1219</strong></p>
+        <p class="text-marfil/50 mt-0.5">Los precios y disponibilidad se confirman al enviar tu pedido.</p>
+      </div>
     </div>
   </footer>
 
-  <!-- SLIDE-OVER CART DRAWER -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart(false)" class="fixed inset-0 bg-obsidian/65 backdrop-blur-xs"></div>
-
-    <div class="fixed inset-y-0 right-0 max-w-full w-full sm:w-[430px] bg-ivory-50 border-l border-ivory-200 shadow-2xl flex flex-col">
-      <!-- Cart Header -->
-      <div class="px-5 py-4 bg-obsidian text-ivory-50 flex items-center justify-between border-b border-champagne-500/30">
-        <div>
-          <h2 class="font-display text-2xl font-bold leading-none">Tu Carrito • <span class="text-champagne-400 italic">Fraganciasly</span></h2>
-          <p class="text-xs text-ivory-200/75 mt-1">Revisa tu selección y envía por WhatsApp</p>
-        </div>
-        <button onclick="toggleCart(false)" class="p-2 rounded-xl text-ivory-200 hover:text-white hover:bg-charcoal-800 transition" aria-label="Cerrar carrito">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Cart Body -->
-      <div class="flex-1 overflow-y-auto p-5 space-y-5">
-        <div id="cart-empty" class="text-center py-12 px-4">
-          <div class="w-14 h-14 rounded-full bg-champagne-100 text-champagne-600 flex items-center justify-center mx-auto mb-3">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+  <!-- Cart & WhatsApp Checkout Drawer -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-8">
+      <div class="w-screen max-w-md bg-marfil text-obsidian shadow-2xl flex flex-col h-full border-l border-champagne/30">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-obsidian text-marfil flex items-center justify-between border-b border-white/10">
+          <div>
+            <h2 class="font-serif text-2xl font-semibold text-marfil">Tu Pedido — Fraganciasly</h2>
+            <p class="text-xs text-champagneLight/85 mt-0.5">Se enviará directo a WhatsApp (+54 9 11 2714-1219)</p>
+          </div>
+          <button id="closeCartBtn" class="p-2 rounded-lg text-marfil/70 hover:text-marfil hover:bg-white/10 transition cursor-pointer" aria-label="Cerrar carrito">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
-          </div>
-          <h3 class="font-display text-2xl font-bold text-obsidian">Tu carrito está vacío</h3>
-          <p class="text-xs sm:text-sm text-charcoal-600 mt-1">Agrega fragancias del catálogo para armar tu pedido por WhatsApp.</p>
-          <button onclick="toggleCart(false)" class="mt-4 px-4 py-2.5 rounded-xl bg-obsidian text-ivory-50 text-xs sm:text-sm font-semibold hover:bg-charcoal-800 transition">
-            Ver fragancias
           </button>
         </div>
 
-        <div id="cart-content" class="hidden space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-charcoal-600">Perfumes elegidos</span>
-            <button onclick="clearCart()" class="text-xs text-red-600 hover:text-red-700 font-semibold">Vaciar carrito</button>
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-5">
+          <div id="cartItemsContainer" class="space-y-3"></div>
+
+          <div id="cartEmptyMsg" class="text-center py-10">
+            <p class="font-serif text-xl text-stone-700">Tu carrito está vacío</p>
+            <p class="text-xs text-stone-500 mt-1">Agrega las fragancias que te interesen para armar tu mensaje de WhatsApp.</p>
           </div>
 
-          <div id="cart-items" class="space-y-3"></div>
-
-          <!-- Customer Details -->
-          <div class="pt-4 border-t border-ivory-200 space-y-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-charcoal-600 block">Datos del pedido (opcional)</span>
-            <input
-              type="text"
-              id="order-name"
-              placeholder="Tu nombre y apellido"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-200 text-sm text-obsidian placeholder:text-charcoal-600/60 focus:outline-none focus:border-champagne-500"
-            />
-            <select
-              id="order-delivery"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-200 text-sm text-obsidian focus:outline-none focus:border-champagne-500"
-            >
-              <option value="A coordinar">Modalidad: A coordinar</option>
-              <option value="Envío">Envío</option>
-              <option value="Retiro">Retiro</option>
-            </select>
-            <textarea
-              id="order-notes"
-              rows="2"
-              placeholder="Zona, forma de pago o comentarios..."
-              class="w-full px-3.5 py-2 rounded-xl bg-white border border-ivory-200 text-sm text-obsidian placeholder:text-charcoal-600/60 focus:outline-none focus:border-champagne-500 resize-none"
-            ></textarea>
+          <!-- Buyer Details Form -->
+          <div id="buyerFormSection" class="hidden pt-4 border-t border-stone-200 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Datos para tu pedido</p>
+            <div>
+              <label for="buyerName" class="block text-xs font-medium text-stone-700 mb-1">Tu nombre</label>
+              <input id="buyerName" type="text" placeholder="Ej. Luciana" class="w-full px-3.5 py-2 rounded-lg bg-white border border-stone-300 text-sm focus:border-obsidian focus:outline-none" />
+            </div>
+            <div>
+              <label for="buyerDelivery" class="block text-xs font-medium text-stone-700 mb-1">Entrega o zona</label>
+              <input id="buyerDelivery" type="text" placeholder="Ej. Retiro / Envío a CABA / GBA" class="w-full px-3.5 py-2 rounded-lg bg-white border border-stone-300 text-sm focus:border-obsidian focus:outline-none" />
+            </div>
+            <div>
+              <label for="buyerNotes" class="block text-xs font-medium text-stone-700 mb-1">Notas adicionales (opcional)</label>
+              <input id="buyerNotes" type="text" placeholder="Preferencia de pago o consulta" class="w-full px-3.5 py-2 rounded-lg bg-white border border-stone-300 text-sm focus:border-obsidian focus:outline-none" />
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Cart Footer -->
-      <div id="cart-footer" class="hidden p-5 bg-white border-t border-ivory-200 space-y-3">
-        <div class="space-y-1">
-          <div class="flex items-center justify-between text-xs sm:text-sm text-charcoal-600">
-            <span>Unidades totales:</span>
-            <span id="cart-units-label" class="font-semibold text-obsidian">0</span>
+        <!-- Drawer Footer -->
+        <div id="cartFooter" class="hidden p-6 bg-white border-t border-stone-200 space-y-4">
+          <div class="space-y-1.5 text-sm">
+            <div class="flex justify-between text-stone-600">
+              <span>Total de unidades</span>
+              <span id="cartTotalUnits" class="font-semibold text-obsidian">0</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-obsidian pt-1 border-t border-stone-100">
+              <span>Subtotal estimado</span>
+              <span id="cartSubtotal" class="text-obsidian">$0</span>
+            </div>
+            <p id="cartConsultNote" class="hidden text-[11px] text-amber-700">* Algunos perfumes seleccionados figuran como "A consultar precio".</p>
           </div>
-          <div class="flex items-center justify-between text-base">
-            <span class="font-semibold text-obsidian">Subtotal:</span>
-            <span id="cart-subtotal-label" class="font-bold text-lg text-obsidian">Consultar precio</span>
-          </div>
-          <p id="cart-pending-note" class="hidden text-[11px] text-champagne-600">
-            * Incluye fragancias marcadas como “Consultar precio”.
-          </p>
+
+          <a
+            id="whatsappCheckoutLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-md transition"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219h.016c5.516 0 9.969-4.453 9.969-9.969 0-2.656-1.031-5.156-2.922-7.047-1.875-1.875-4.375-2.906-7.067-2.938zm5.828 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.281.297-.125.578.156.281.703 1.156 1.5 1.875 1.031.922 1.906 1.203 2.188 1.344.281.141.438.109.609-.063.172-.188.703-.813.891-1.094.188-.281.375-.234.625-.141.25.094 1.609.766 1.891.906.281.141.469.203.531.328.078.125.078.703-.172 1.406z" />
+            </svg>
+            <span>Terminar compra por WhatsApp</span>
+          </a>
+
+          <button id="clearCartBtn" class="w-full py-2 text-xs text-stone-500 hover:text-red-600 transition cursor-pointer">Vaciar carrito</button>
         </div>
-
-        <button
-          onclick="finishOrderWhatsApp()"
-          class="w-full py-3.5 px-4 rounded-xl bg-wa-600 hover:bg-wa-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-wa-600/20 flex items-center justify-center gap-2.5 transition"
-        >
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          </svg>
-          Terminar compra por WhatsApp
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- PRICE, ML & AVAILABILITY MANAGER MODAL -->
-  <div id="manager-modal" class="fixed inset-0 z-50 hidden">
-    <div onclick="closeManagerModal()" class="fixed inset-0 bg-obsidian/75 backdrop-blur-xs"></div>
-
-    <div class="fixed inset-3 sm:inset-6 lg:inset-10 max-w-6xl mx-auto bg-ivory-50 rounded-2xl border border-ivory-200 shadow-2xl flex flex-col overflow-hidden">
-      <!-- Modal Header -->
-      <div class="px-5 py-4 bg-obsidian text-ivory-50 flex items-center justify-between border-b border-champagne-500/30">
-        <div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-champagne-400">Gestor de Precios y Disponibilidad</h2>
-          <p class="text-xs text-ivory-200/75 mt-0.5">Edita precios en ARS, ml o estado; guarda en el navegador o exporta/importa CSV.</p>
-        </div>
-        <button onclick="closeManagerModal()" class="p-2 rounded-xl text-ivory-200 hover:text-white hover:bg-charcoal-800 transition" aria-label="Cerrar gestor">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Publishing Guide Banner -->
-      <div class="px-5 py-3 bg-champagne-100 border-b border-champagne-500/30 text-xs text-obsidian flex flex-col md:flex-row md:items-center justify-between gap-2">
-        <div>
-          <strong class="font-semibold">¿Cómo publicar y compartir el link online?</strong>
-          Guarda este archivo como <code class="px-1.5 py-0.5 rounded bg-white border border-ivory-200 font-mono">index.html</code> y súbelo a <strong>Netlify Drop</strong> (arrastrando la carpeta/archivo), <strong>GitHub Pages</strong> o <strong>Vercel</strong> para obtener un enlace público al instante.
-        </div>
-        <button onclick="resetCatalogToDefaults()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-700 border border-red-200 font-semibold shrink-0 transition">
-          Restablecer valores base
-        </button>
-      </div>
-
-      <!-- Toolbar -->
-      <div class="p-4 bg-ivory-100 border-b border-ivory-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <input
-          type="text"
-          id="manager-search"
-          placeholder="Buscar por # número, perfume o marca..."
-          class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-ivory-200 text-sm text-obsidian focus:outline-none focus:border-champagne-500"
-        />
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="exportCatalogCSV()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-ivory-50 border border-ivory-200 text-xs font-semibold text-obsidian transition">
-            Exportar CSV
-          </button>
-          <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-ivory-50 border border-ivory-200 text-xs font-semibold text-obsidian cursor-pointer transition">
-            Importar CSV
-            <input type="file" id="import-csv-file" accept=".csv,.txt" class="hidden" onchange="importCatalogCSV(event)" />
-          </label>
-          <button onclick="saveCustomizations()" class="px-4 py-2 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-obsidian font-bold text-xs shadow-xs transition">
-            Guardar cambios
-          </button>
-        </div>
-      </div>
-
-      <!-- Table -->
-      <div class="flex-1 overflow-y-auto bg-white">
-        <table class="w-full text-left border-collapse">
-          <thead class="sticky top-0 bg-ivory-100 border-b border-ivory-200 text-[11px] uppercase tracking-wider text-charcoal-600">
-            <tr>
-              <th class="py-3 px-3 sm:px-4 font-semibold">#</th>
-              <th class="py-3 px-3 sm:px-4 font-semibold">Perfume / Marca</th>
-              <th class="py-3 px-3 sm:px-4 font-semibold w-28">Presentación</th>
-              <th class="py-3 px-3 sm:px-4 font-semibold w-36">Disponibilidad</th>
-              <th class="py-3 px-3 sm:px-4 font-semibold w-36 text-right">Precio ($ ARS)</th>
-            </tr>
-          </thead>
-          <tbody id="manager-table-body" class="divide-y divide-ivory-200 text-xs sm:text-sm"></tbody>
-        </table>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-5 py-3 bg-ivory-100 border-t border-ivory-200 flex items-center justify-between text-xs text-charcoal-600">
-        <span>Los cambios quedan guardados en <code class="font-mono">localStorage</code> en este dispositivo.</span>
-        <button onclick="closeManagerModal()" class="px-4 py-2 rounded-xl bg-obsidian text-ivory-50 font-semibold hover:bg-charcoal-800 transition">
-          Cerrar
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 right-6 z-50 hidden bg-obsidian text-marfil border border-champagne/40 px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-medium"></div>
 
   <script>
-    // =========================================================================
-    // 1. ALL 174 FRAGRANCES FROM THE CATALOG
-    // =========================================================================
-    const BASE_PERFUMES = [
-      { id: 1, ref: 2, name: "1 Million", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 2, ref: 3, name: "1 Million Lucky", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 3, ref: 4, name: "1 Million Royale", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 4, ref: 5, name: "212 Men NYC", brand: "Carolina Herrera", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 5, ref: 6, name: "212 Sexy Men", brand: "Carolina Herrera", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 6, ref: 7, name: "212 VIP", brand: "Carolina Herrera", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 7, ref: 8, name: "212 VIP Black", brand: "Carolina Herrera", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 8, ref: 9, name: "9 AM Dive", brand: "Afnan", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 9, ref: 10, name: "9 AM Pour Femme", brand: "Afnan", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 10, ref: 11, name: "9 PM", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 11, ref: 12, name: "9 PM Elixir", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 12, ref: 13, name: "9 PM Night Out", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 13, ref: 14, name: "9 PM Pour Femme", brand: "Afnan", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 14, ref: 15, name: "9 PM Rebel", brand: "Afnan", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 15, ref: 16, name: "Acqua Di Gio EDT Pour Homme", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 16, ref: 17, name: "Acqua Di Gio Profondo", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 17, ref: 18, name: "Art Of Universe", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 18, ref: 19, name: "Asad", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 19, ref: 20, name: "Asad Bourbon", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 20, ref: 21, name: "Asad Elixir", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 21, ref: 22, name: "Asad Zanzibar", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 22, ref: 23, name: "Azzaro Forever Wanted", brand: "Azzaro", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 23, ref: 24, name: "Azzaro The Most Wanted", brand: "Azzaro", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 24, ref: 25, name: "Badee Al Oud Amethyst", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 25, ref: 26, name: "Badee Al Oud Honor and Glory", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 26, ref: 27, name: "Badee Al Oud Oud for Glory", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 27, ref: 28, name: "Badee Al Oud Sublime", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 28, ref: 29, name: "Beach Party", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 29, ref: 30, name: "Bharara Bleu Eau de Parfum", brand: "Bharara", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 30, ref: 31, name: "Bharara King", brand: "Bharara", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 31, ref: 32, name: "Bharara King Soleil", brand: "Bharara", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 32, ref: 33, name: "Bharara Niche Parfum", brand: "Bharara", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 33, ref: 34, name: "Black Opium", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Femenino", ml: "90ml", price: 0, availability: "Disponible" },
-      { id: 34, ref: 35, name: "Bleu de Chanel EDP (Blue The Chanel EDP)", brand: "Chanel", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 35, ref: 36, name: "Bleu de Chanel EDT (Blue The Chanel EDT)", brand: "Chanel", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 36, ref: 37, name: "Bond No.9 NYC Tribeca", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 37, ref: 38, name: "Bond No.9 NYC Bleecker Street", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 38, ref: 39, name: "Bond No.9 NYC Greenwich Village", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 39, ref: 40, name: "Bond No.9 NYC New Bond St.", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 40, ref: 41, name: "Bond No.9 NYC Signature Scent", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 41, ref: 42, name: "Bond No.9 NYC Wall Street", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 42, ref: 43, name: "Club de Nuit Intense (Club the Nuit Intense)", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "105ml", price: 0, availability: "Disponible" },
-      { id: 43, ref: 44, name: "Club de Nuit Maleka (Club the Nuit Malec)", brand: "Armaf", category: "Árabe", gender: "Femenino", ml: "105ml", price: 0, availability: "Disponible" },
-      { id: 44, ref: 45, name: "Club de Nuit Sillage (Club the Nuit Sillage)", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "105ml", price: 0, availability: "Disponible" },
-      { id: 45, ref: 46, name: "Club de Nuit Untold (Club the Nuit Untolt)", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "105ml", price: 0, availability: "Disponible" },
-      { id: 46, ref: 47, name: "Club de Nuit Urban Man (Club the Nuit Urban Man)", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "105ml", price: 0, availability: "Disponible" },
-      { id: 47, ref: 48, name: "Club de Nuit Woman (Club the Nuit Woman)", brand: "Armaf", category: "Árabe", gender: "Femenino", ml: "105ml", price: 0, availability: "Disponible" },
-      { id: 48, ref: 49, name: "Creed Aventus", brand: "Creed", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 49, ref: 50, name: "Creed Green Irish Tweed", brand: "Creed", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 50, ref: 51, name: "Creed Silver Mountain Water", brand: "Creed", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 51, ref: 52, name: "Creed Viking", brand: "Creed", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 52, ref: 53, name: "Dior Hypnotic Poison (Hipnotic Poison)", brand: "Dior", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 53, ref: 54, name: "Eclaire", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 54, ref: 55, name: "Fakhar Black", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 55, ref: 56, name: "Fakhar Gold", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 56, ref: 57, name: "Fakhar Rose", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 57, ref: 58, name: "Gucci Guilty", brand: "Gucci", category: "Diseñador", gender: "Masculino", ml: "90ml", price: 0, availability: "Disponible" },
-      { id: 58, ref: 59, name: "Hawas Black", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 59, ref: 60, name: "Hawas For Him", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 60, ref: 61, name: "Hawas For Him Ice", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 61, ref: 62, name: "Hawas For Him Malibu", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 62, ref: 63, name: "Hawas London", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 63, ref: 64, name: "Hawas Tropical", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 64, ref: 65, name: "Hawas Viper", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 65, ref: 66, name: "Hayaati", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 66, ref: 67, name: "Invictus EDT", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 67, ref: 68, name: "Invictus Parfum", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 68, ref: 69, name: "Jean Paul Gaultier Divine", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 69, ref: 70, name: "Jean Paul Gaultier La Belle Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 70, ref: 71, name: "Jean Paul Gaultier La Belle", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 71, ref: 72, name: "Jean Paul Gaultier Le Beau Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: "125ml", price: 0, availability: "Disponible" },
-      { id: 72, ref: 73, name: "Jean Paul Gaultier Le Beau Narcisse", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: "125ml", price: 0, availability: "Disponible" },
-      { id: 73, ref: 74, name: "Jean Paul Gaultier Le Male Elixir", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: "125ml", price: 0, availability: "Disponible" },
-      { id: 74, ref: 75, name: "Jean Paul Gaultier Le Male Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: "125ml", price: 0, availability: "Disponible" },
-      { id: 75, ref: 76, name: "Jean Paul Gaultier Paradise Garden", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: "125ml", price: 0, availability: "Disponible" },
-      { id: 76, ref: 77, name: "Jean Paul Gaultier Ultra Male", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: "125ml", price: 0, availability: "Disponible" },
-      { id: 77, ref: 78, name: "Khamrah", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 78, ref: 79, name: "Khamrah Dukhan", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 79, ref: 80, name: "Khamrah Qahwa", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 80, ref: 81, name: "Khamrah Waha", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 81, ref: 82, name: "La Bomba Carolina Herrera", brand: "Carolina Herrera", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 82, ref: 83, name: "La Bomba Intensa Carolina Herrera", brand: "Carolina Herrera", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 83, ref: 84, name: "La Vie Est Belle EDP", brand: "Lancôme", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 84, ref: 85, name: "Louis Vuitton California Dream", brand: "Louis Vuitton", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 85, ref: 86, name: "Louis Vuitton Imagination", brand: "Louis Vuitton", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 86, ref: 87, name: "Louis Vuitton L'Immensité", brand: "Louis Vuitton", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 87, ref: 88, name: "Louis Vuitton Ombre Nomade", brand: "Louis Vuitton", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 88, ref: 89, name: "Louis Vuitton Pacific Chill", brand: "Louis Vuitton", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 89, ref: 90, name: "Louis Vuitton Spell On You", brand: "Louis Vuitton", category: "Nicho", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 90, ref: 91, name: "Montblanc Legend", brand: "Montblanc", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 91, ref: 92, name: "Noble Blush", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 92, ref: 93, name: "Odyssey Aqua", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 93, ref: 94, name: "Odyssey Mandarin Sky (Oddysey)", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 94, ref: 95, name: "Odyssey Artisto", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 95, ref: 96, name: "Odyssey Candee", brand: "Armaf", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 96, ref: 97, name: "Odyssey Dubai Chocolat", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 97, ref: 98, name: "Odyssey Go Mango", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 98, ref: 99, name: "Odyssey Limoni", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 99, ref: 100, name: "Odyssey Mandarin Sky", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 100, ref: 101, name: "Odyssey Mandarin Sky Vintage", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 101, ref: 102, name: "Odyssey Mega", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 102, ref: 103, name: "Odyssey Spectra", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 103, ref: 104, name: "Odyssey White Edition", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 104, ref: 105, name: "Odyssey Wild One", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 105, ref: 106, name: "Paco Rabanne Olympéa", brand: "Paco Rabanne", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 106, ref: 107, name: "Rayhaan Elixir", brand: "Rayhaan", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 107, ref: 108, name: "Santal 33", brand: "Le Labo", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 108, ref: 109, name: "Sauvage EDP", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 109, ref: 110, name: "Sauvage EDT", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 110, ref: 111, name: "Sauvage Elixir", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: "60ml", price: 0, availability: "Disponible" },
-      { id: 111, ref: 112, name: "Sauvage Parfum", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 112, ref: 113, name: "Scandal Absolu", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 113, ref: 114, name: "Scandal EDT", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 114, ref: 115, name: "Scandal Elixir", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 115, ref: 116, name: "Scandal Intense Femenino", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 116, ref: 117, name: "Scandal Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: "80ml", price: 0, availability: "Disponible" },
-      { id: 117, ref: 119, name: "Stronger With You", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 118, ref: 120, name: "Stronger With You Absolutely", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 119, ref: 123, name: "Stronger With You Sandalwood", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 120, ref: 124, name: "Stronger With You Tobacco", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 121, ref: 125, name: "Supremacy Collector's Edition For Men", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 122, ref: 126, name: "The Kingdom", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 123, ref: 127, name: "Tom Ford Lost Cherry", brand: "Tom Ford", category: "Nicho", gender: "Unisex", ml: "50ml", price: 0, availability: "Disponible" },
-      { id: 124, ref: 128, name: "Tom Ford Oud Wood", brand: "Tom Ford", category: "Nicho", gender: "Unisex", ml: "50ml", price: 0, availability: "Disponible" },
-      { id: 125, ref: 129, name: "Valentino Born In Roma Rockstud Noir", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 126, ref: 130, name: "Valentino Born In Roma", brand: "Valentino", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 127, ref: 131, name: "Valentino Born In Roma Coral Fantasy", brand: "Valentino", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 128, ref: 132, name: "Valentino Born In Roma Donna Extradose", brand: "Valentino", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 129, ref: 133, name: "Valentino Born In Roma Donna Intense", brand: "Valentino", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 130, ref: 134, name: "Valentino Born In Roma Extradose", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 131, ref: 135, name: "Valentino Born In Roma Extravaganza", brand: "Valentino", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 132, ref: 136, name: "Valentino Born In Roma Intense", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 133, ref: 137, name: "Valentino Born In Roma Intense 200ml", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: "200ml", price: 0, availability: "Disponible" },
-      { id: 134, ref: 138, name: "Versace Dylan Blue (Dylan Azul)", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 135, ref: 139, name: "Versace Dylan Turquoise", brand: "Versace", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 136, ref: 140, name: "Versace Eros Energy", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 137, ref: 141, name: "Versace Eros", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 138, ref: 142, name: "Versace Eros Flame", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 139, ref: 143, name: "Versace Man Eau Fraiche", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 140, ref: 144, name: "Victoria's Secret Bombshell Wild Flower", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 141, ref: 145, name: "Victoria's Secret Bombshell", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 142, ref: 146, name: "Victoria's Secret Bombshell Intense", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 143, ref: 147, name: "Victoria's Secret Heavenly", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 144, ref: 148, name: "Victoria's Secret Tease", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 145, ref: 149, name: "Victoria's Secret Tease Rebel", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 146, ref: 150, name: "Victoria's Secret Very Sexy Night", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 147, ref: 151, name: "Victoria's Secret Very Sexy Orchid", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 148, ref: 152, name: "Victoria's Secret Very Sexy Sea", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 149, ref: 153, name: "Vintage Radio", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 150, ref: 154, name: "Vulcan Baie", brand: "French Avenue", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 151, ref: 155, name: "Vulcan Feu", brand: "French Avenue", category: "Árabe", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 152, ref: 156, name: "Xerjoff Alexandria II", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 153, ref: 157, name: "Xerjoff Naxos", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 154, ref: 158, name: "Xerjoff Ouverture", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 155, ref: 159, name: "Xerjoff Tony Iommi", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 156, ref: 160, name: "Xerjoff Coro (con pañuelo)", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 157, ref: 161, name: "Xerjoff Erba Pura (con pañuelo)", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 158, ref: 162, name: "Xerjoff Erba Pura Gold (con pañuelo)", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 159, ref: 163, name: "Xerjoff Lamborghini Avanguardia", brand: "Xerjoff", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 160, ref: 164, name: "Xerjoff Lamborghini Fierezza", brand: "Xerjoff", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 161, ref: 165, name: "Xerjoff Lamborghini Perseveranza", brand: "Xerjoff", category: "Nicho", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 162, ref: 166, name: "Yara", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 163, ref: 167, name: "Yara Amarillo (Yara Tous)", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 164, ref: 168, name: "Yara Blanco (Yara Moi)", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 165, ref: 169, name: "Yara Candy", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 166, ref: 170, name: "Yara Champagne", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 167, ref: 171, name: "Yara Moi", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 168, ref: 172, name: "Yara Tous", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 169, ref: 173, name: "Yara Rosa Fuerte", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 170, ref: 174, name: "YSL Y Le Parfum", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 171, ref: 175, name: "YSL Libre EDP", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Femenino", ml: "90ml", price: 0, availability: "Disponible" },
-      { id: 172, ref: 176, name: "YSL Libre Intense EDP", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Femenino", ml: "90ml", price: 0, availability: "Disponible" },
-      { id: 173, ref: 177, name: "YSL MYSLF", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" },
-      { id: 174, ref: 178, name: "YSL Y EDP", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Masculino", ml: "100ml", price: 0, availability: "Disponible" }
+    const WHATSAPP_PHONE = "5491127141219";
+
+    const INITIAL_PERFUMES = [
+      { id: 1, ref: 2, name: "1 Million", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 2, ref: 3, name: "1 Million Lucky", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 3, ref: 4, name: "1 Million Royale", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 4, ref: 5, name: "212 Men NYC", brand: "Carolina Herrera", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 5, ref: 6, name: "212 Sexy Men", brand: "Carolina Herrera", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 6, ref: 7, name: "212 VIP", brand: "Carolina Herrera", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 7, ref: 8, name: "212 VIP Black", brand: "Carolina Herrera", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 8, ref: 9, name: "9 AM Dive", brand: "Afnan", category: "Árabe", gender: "Unisex / Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 9, ref: 10, name: "9 AM Pour Femme", brand: "Afnan", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 10, ref: 11, name: "9 PM", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 11, ref: 12, name: "9 PM Elixir", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 12, ref: 13, name: "9 PM Night Out", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 13, ref: 14, name: "9 PM Pour Femme", brand: "Afnan", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 14, ref: 15, name: "9 PM Rebel", brand: "Afnan", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 15, ref: 16, name: "Acqua Di Gio EDT Pour Homme", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 16, ref: 17, name: "Acqua Di Gio Profondo", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 17, ref: 18, name: "Art Of Universe", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 18, ref: 19, name: "Asad", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 19, ref: 20, name: "Asad Bourbon", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 20, ref: 21, name: "Asad Elixir", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 21, ref: 22, name: "Asad Zanzibar", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 22, ref: 23, name: "Azzaro Forever Wanted", brand: "Azzaro", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 23, ref: 24, name: "Azzaro The Most Wanted", brand: "Azzaro", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 24, ref: 25, name: "Badee Al Oud Amethyst", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 25, ref: 26, name: "Badee Al Oud Honor and Glory", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 26, ref: 27, name: "Badee Al Oud Oud for Glory", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 27, ref: 28, name: "Badee Al Oud Sublime", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 28, ref: 29, name: "Beach Party", brand: "Armaf / Árabe", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 29, ref: 30, name: "Bharara Bleu Eau de Parfum", brand: "Bharara", category: "Árabe / Nicho", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 30, ref: 31, name: "Bharara King", brand: "Bharara", category: "Árabe / Nicho", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 31, ref: 32, name: "Bharara King Soleil", brand: "Bharara", category: "Árabe / Nicho", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 32, ref: 33, name: "Bharara Niche Parfum", brand: "Bharara", category: "Árabe / Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 33, ref: 34, name: "Black Opium", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 34, ref: 35, name: "Bleu de Chanel EDP (Blue The Chanel EDP)", brand: "Chanel", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 35, ref: 36, name: "Bleu de Chanel EDT (Blue The Chanel EDT)", brand: "Chanel", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 36, ref: 37, name: "Bond No.9 NYC Tribeca", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 37, ref: 38, name: "Bond No.9 NYC Bleecker Street", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 38, ref: 39, name: "Bond No.9 NYC Greenwich Village", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 39, ref: 40, name: "Bond No.9 NYC New Bond St.", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 40, ref: 41, name: "Bond No.9 NYC Signature Scent", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 41, ref: 42, name: "Bond No.9 NYC Wall Street", brand: "Bond No. 9", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 42, ref: 43, name: "Club de Nuit Intense (Club the Nuit Intense)", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 43, ref: 44, name: "Club de Nuit Maleka (Club the Nuit Malec)", brand: "Armaf", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 44, ref: 45, name: "Club de Nuit Sillage (Club the Nuit Sillage)", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 45, ref: 46, name: "Club de Nuit Untold (Club the Nuit Untolt)", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 46, ref: 47, name: "Club de Nuit Urban Man (Club the Nuit Urban Man)", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 47, ref: 48, name: "Club de Nuit Woman (Club the Nuit Woman)", brand: "Armaf", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 48, ref: 49, name: "Creed Aventus", brand: "Creed", category: "Nicho", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 49, ref: 50, name: "Creed Green Irish Tweed", brand: "Creed", category: "Nicho", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 50, ref: 51, name: "Creed Silver Mountain Water", brand: "Creed", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 51, ref: 52, name: "Creed Viking", brand: "Creed", category: "Nicho", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 52, ref: 53, name: "Dior Hypnotic Poison (Hipnotic Poison)", brand: "Dior", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 53, ref: 54, name: "Eclaire", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 54, ref: 55, name: "Fakhar Black", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 55, ref: 56, name: "Fakhar Gold", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 56, ref: 57, name: "Fakhar Rose", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 57, ref: 58, name: "Gucci Guilty", brand: "Gucci", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 58, ref: 59, name: "Hawas Black", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 59, ref: 60, name: "Hawas For Him", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 60, ref: 61, name: "Hawas For Him Ice", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 61, ref: 62, name: "Hawas For Him Malibu", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 62, ref: 63, name: "Hawas London", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 63, ref: 64, name: "Hawas Tropical", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 64, ref: 65, name: "Hawas Viper", brand: "Rasasi", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 65, ref: 66, name: "Hayaati", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 66, ref: 67, name: "Invictus EDT", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 67, ref: 68, name: "Invictus Parfum", brand: "Paco Rabanne", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 68, ref: 69, name: "Jean Paul Gaultier Divine", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 69, ref: 70, name: "Jean Paul Gaultier La Belle Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 70, ref: 71, name: "Jean Paul Gaultier La Belle", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 71, ref: 72, name: "Jean Paul Gaultier Le Beau Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 72, ref: 73, name: "Jean Paul Gaultier Le Beau Narcisse", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 73, ref: 74, name: "Jean Paul Gaultier Le Male Elixir", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 74, ref: 75, name: "Jean Paul Gaultier Le Male Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 75, ref: 76, name: "Jean Paul Gaultier Paradise Garden", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 76, ref: 77, name: "Jean Paul Gaultier Ultra Male", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 77, ref: 78, name: "Khamrah", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 78, ref: 79, name: "Khamrah Dukhan", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 79, ref: 80, name: "Khamrah Qahwa", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 80, ref: 81, name: "Khamrah Waha", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 81, ref: 82, name: "La Bomba Carolina Herrera", brand: "Carolina Herrera", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 82, ref: 83, name: "La Bomba Intensa Carolina Herrera", brand: "Carolina Herrera", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 83, ref: 84, name: "La Vie Est Belle EDP", brand: "Lancôme", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 84, ref: 85, name: "Louis Vuitton California Dream", brand: "Louis Vuitton", category: "Nicho / Lujo", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 85, ref: 86, name: "Louis Vuitton Imagination", brand: "Louis Vuitton", category: "Nicho / Lujo", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 86, ref: 87, name: "Louis Vuitton L'Immensité", brand: "Louis Vuitton", category: "Nicho / Lujo", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 87, ref: 88, name: "Louis Vuitton Ombre Nomade", brand: "Louis Vuitton", category: "Nicho / Lujo", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 88, ref: 89, name: "Louis Vuitton Pacific Chill", brand: "Louis Vuitton", category: "Nicho / Lujo", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 89, ref: 90, name: "Louis Vuitton Spell On You", brand: "Louis Vuitton", category: "Nicho / Lujo", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 90, ref: 91, name: "Montblanc Legend", brand: "Montblanc", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 91, ref: 92, name: "Noble Blush", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 92, ref: 93, name: "Odyssey Aqua", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 93, ref: 94, name: "Odyssey Mandarin Sky (Oddysey)", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 94, ref: 95, name: "Odyssey Artisto", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 95, ref: 96, name: "Odyssey Candee", brand: "Armaf", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 96, ref: 97, name: "Odyssey Dubai Chocolat", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 97, ref: 98, name: "Odyssey Go Mango", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 98, ref: 99, name: "Odyssey Limoni", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 99, ref: 100, name: "Odyssey Mandarin Sky", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 100, ref: 101, name: "Odyssey Mandarin Sky Vintage", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 101, ref: 102, name: "Odyssey Mega", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 102, ref: 103, name: "Odyssey Spectra", brand: "Armaf", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 103, ref: 104, name: "Odyssey White Edition", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 104, ref: 105, name: "Odyssey Wild One", brand: "Armaf", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 105, ref: 106, name: "Paco Rabanne Olympéa", brand: "Paco Rabanne", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 106, ref: 107, name: "Rayhaan Elixir", brand: "Rayhaan", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 107, ref: 108, name: "Santal 33", brand: "Le Labo", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 108, ref: 109, name: "Sauvage EDP", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 109, ref: 110, name: "Sauvage EDT", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 110, ref: 111, name: "Sauvage Elixir", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 111, ref: 112, name: "Sauvage Parfum", brand: "Dior", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 112, ref: 113, name: "Scandal Absolu", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 113, ref: 114, name: "Scandal EDT", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 114, ref: 115, name: "Scandal Elixir", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 115, ref: 116, name: "Scandal Intense Femenino", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 116, ref: 117, name: "Scandal Le Parfum", brand: "Jean Paul Gaultier", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 117, ref: 119, name: "Stronger With You", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 118, ref: 120, name: "Stronger With You Absolutely", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 119, ref: 123, name: "Stronger With You Sandalwood", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 120, ref: 124, name: "Stronger With You Tobacco", brand: "Giorgio Armani", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 121, ref: 125, name: "Supremacy Collector's Edition For Men", brand: "Afnan", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 122, ref: 126, name: "The Kingdom", brand: "Lattafa", category: "Árabe", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 123, ref: 127, name: "Tom Ford Lost Cherry", brand: "Tom Ford", category: "Nicho / Lujo", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 124, ref: 128, name: "Tom Ford Oud Wood", brand: "Tom Ford", category: "Nicho / Lujo", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 125, ref: 129, name: "Valentino Born In Roma Rockstud Noir", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 126, ref: 130, name: "Valentino Born In Roma", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 127, ref: 131, name: "Valentino Born In Roma Coral Fantasy", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 128, ref: 132, name: "Valentino Born In Roma Donna Extradose", brand: "Valentino", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 129, ref: 133, name: "Valentino Born In Roma Donna Intense", brand: "Valentino", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 130, ref: 134, name: "Valentino Born In Roma Extradose", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 131, ref: 135, name: "Valentino Born In Roma Extravaganza", brand: "Valentino", category: "Diseñador", gender: "Unisex / Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 132, ref: 136, name: "Valentino Born In Roma Intense", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 133, ref: 137, name: "Valentino Born In Roma Intense 200ml", brand: "Valentino", category: "Diseñador", gender: "Masculino", ml: 200, price: 0, status: "Disponible" },
+      { id: 134, ref: 138, name: "Versace Dylan Blue (Dylan Azul)", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 135, ref: 139, name: "Versace Dylan Turquoise", brand: "Versace", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 136, ref: 140, name: "Versace Eros Energy", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 137, ref: 141, name: "Versace Eros", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 138, ref: 142, name: "Versace Eros Flame", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 139, ref: 143, name: "Versace Man Eau Fraiche", brand: "Versace", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 140, ref: 144, name: "Victoria's Secret Bombshell Wild Flower", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 141, ref: 145, name: "Victoria's Secret Bombshell", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 142, ref: 146, name: "Victoria's Secret Bombshell Intense", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 143, ref: 147, name: "Victoria's Secret Heavenly", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 144, ref: 148, name: "Victoria's Secret Tease", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 145, ref: 149, name: "Victoria's Secret Tease Rebel", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 146, ref: 150, name: "Victoria's Secret Very Sexy Night", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 147, ref: 151, name: "Victoria's Secret Very Sexy Orchid", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 148, ref: 152, name: "Victoria's Secret Very Sexy Sea", brand: "Victoria's Secret", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 149, ref: 153, name: "Vintage Radio", brand: "Lattafa", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 150, ref: 154, name: "Vulcan Baie", brand: "French Avenue", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 151, ref: 155, name: "Vulcan Feu", brand: "French Avenue", category: "Árabe", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 152, ref: 156, name: "Xerjoff Alexandria II", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 153, ref: 157, name: "Xerjoff Naxos", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 154, ref: 158, name: "Xerjoff Ouverture", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 155, ref: 159, name: "Xerjoff Tony Iommi", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 156, ref: 160, name: "Xerjoff Coro (con pañuelo)", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 157, ref: 161, name: "Xerjoff Erba Pura (con pañuelo)", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 158, ref: 162, name: "Xerjoff Erba Pura Gold (con pañuelo)", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 159, ref: 163, name: "Xerjoff Lamborghini Avanguardia", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 160, ref: 164, name: "Xerjoff Lamborghini Fierezza", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 161, ref: 165, name: "Xerjoff Lamborghini Perseveranza", brand: "Xerjoff", category: "Nicho", gender: "Unisex", ml: 100, price: 0, status: "Disponible" },
+      { id: 162, ref: 166, name: "Yara", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 163, ref: 167, name: "Yara Amarillo (Yara Tous)", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 164, ref: 168, name: "Yara Blanco (Yara Moi)", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 165, ref: 169, name: "Yara Candy", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 166, ref: 170, name: "Yara Champagne", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 167, ref: 171, name: "Yara Moi", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 168, ref: 172, name: "Yara Tous", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 169, ref: 173, name: "Yara Rosa Fuerte", brand: "Lattafa", category: "Árabe", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 170, ref: 174, name: "YSL Y Le Parfum", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 171, ref: 175, name: "YSL Libre EDP", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 172, ref: 176, name: "YSL Libre Intense EDP", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Femenino", ml: 100, price: 0, status: "Disponible" },
+      { id: 173, ref: 177, name: "YSL MYSLF", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" },
+      { id: 174, ref: 178, name: "YSL Y EDP", brand: "Yves Saint Laurent", category: "Diseñador", gender: "Masculino", ml: 100, price: 0, status: "Disponible" }
     ];
 
-    const WHATSAPP_NUMBER = "5491127141219";
-    const STORAGE_CUSTOM_KEY = "fraganciasly_catalog_custom_v2";
-    const STORAGE_CART_KEY = "fraganciasly_cart_v2";
-
-    let catalog = [];
+    let perfumes = INITIAL_PERFUMES.map(p => ({ ...p }));
     let cart = [];
-    let state = {
+
+    let filters = {
       search: "",
-      category: "Todos",
+      category: "Todas",
       brand: "Todas",
       gender: "Todos",
       sort: "catalog"
     };
 
-    // =========================================================================
-    // 2. INITIALIZATION & STORAGE
-    // =========================================================================
-    function init() {
-      hydrateCatalog();
-      hydrateCart();
-      populateBrands();
-      updateCategoryLabels();
-      bindControls();
-      renderCatalog();
-      renderCart();
-    }
+    const el = {
+      heroCount: document.getElementById("heroCount"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      categoryPills: document.getElementById("categoryPills"),
+      brandFilter: document.getElementById("brandFilter"),
+      genderFilter: document.getElementById("genderFilter"),
+      sortSelect: document.getElementById("sortSelect"),
+      resultsCount: document.getElementById("resultsCount"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      emptyResetBtn: document.getElementById("emptyResetBtn"),
+      perfumeGrid: document.getElementById("perfumeGrid"),
+      emptyState: document.getElementById("emptyState"),
+      cartBadge: document.getElementById("cartBadge"),
+      floatingCartBar: document.getElementById("floatingCartBar"),
+      floatingCartBtn: document.getElementById("floatingCartBtn"),
+      floatingCount: document.getElementById("floatingCount"),
+      floatingTotal: document.getElementById("floatingTotal"),
+      cartModal: document.getElementById("cartModal"),
+      cartBackdrop: document.getElementById("cartBackdrop"),
+      openCartBtn: document.getElementById("openCartBtn"),
+      closeCartBtn: document.getElementById("closeCartBtn"),
+      cartItemsContainer: document.getElementById("cartItemsContainer"),
+      cartEmptyMsg: document.getElementById("cartEmptyMsg"),
+      buyerFormSection: document.getElementById("buyerFormSection"),
+      cartFooter: document.getElementById("cartFooter"),
+      cartTotalUnits: document.getElementById("cartTotalUnits"),
+      cartSubtotal: document.getElementById("cartSubtotal"),
+      cartConsultNote: document.getElementById("cartConsultNote"),
+      whatsappCheckoutLink: document.getElementById("whatsappCheckoutLink"),
+      clearCartBtn: document.getElementById("clearCartBtn"),
+      buyerName: document.getElementById("buyerName"),
+      buyerDelivery: document.getElementById("buyerDelivery"),
+      buyerNotes: document.getElementById("buyerNotes"),
+      toast: document.getElementById("toast")
+    };
 
-    function hydrateCatalog() {
-      let overrides = {};
-      try {
-        const raw = localStorage.getItem(STORAGE_CUSTOM_KEY);
-        if (raw) overrides = JSON.parse(raw);
-      } catch (err) {
-        console.error("Error leyendo personalizaciones:", err);
-      }
-
-      catalog = BASE_PERFUMES.map(item => {
-        const saved = overrides[item.id] || {};
-        return {
-          ...item,
-          price: typeof saved.price === "number" ? saved.price : item.price,
-          ml: saved.ml || item.ml,
-          availability: saved.availability || item.availability
-        };
-      });
-    }
-
-    function saveCustomizations() {
-      try {
-        const map = {};
-        catalog.forEach(p => {
-          if (p.price > 0 || p.ml !== BASE_PERFUMES[p.id - 1].ml || p.availability !== "Disponible") {
-            map[p.id] = {
-              price: p.price,
-              ml: p.ml,
-              availability: p.availability
-            };
-          }
-        });
-        localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(map));
-        renderCatalog();
-        renderCart();
-        showToast("Cambios guardados en Fraganciasly");
-      } catch (err) {
-        console.error("Error guardando cambios:", err);
-      }
-    }
-
-    function resetCatalogToDefaults() {
-      localStorage.removeItem(STORAGE_CUSTOM_KEY);
-      hydrateCatalog();
-      renderManagerTable(document.getElementById("manager-search").value);
-      renderCatalog();
-      renderCart();
-      showToast("Valores base restablecidos");
-    }
-
-    function hydrateCart() {
-      try {
-        const raw = localStorage.getItem(STORAGE_CART_KEY);
-        if (raw) cart = JSON.parse(raw);
-      } catch (err) {
-        cart = [];
-      }
-    }
-
-    function persistCart() {
-      try {
-        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
-      } catch (err) {
-        console.error("Error guardando carrito:", err);
-      }
-    }
-
-    // =========================================================================
-    // 3. UTILITIES
-    // =========================================================================
-    function formatPriceARS(amount) {
-      if (!amount || amount <= 0) return "Consultar precio";
-      return new Intl.NumberFormat("es-AR", {
-        style: "currency",
-        currency: "ARS",
-        maximumFractionDigits: 0
-      }).format(amount);
-    }
-
-    function normalize(str) {
-      return (str || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+    function formatMoney(num) {
+      const value = Number(num) || 0;
+      return "$" + value.toLocaleString("es-AR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     }
 
     function showToast(msg) {
-      const container = document.getElementById("toast-container");
-      const el = document.createElement("div");
-      el.className = "px-4 py-2.5 rounded-xl bg-obsidian text-ivory-50 border border-champagne-500/60 shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2";
-      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-champagne-400 shrink-0"></span><span>${msg}</span>`;
-      container.appendChild(el);
-      requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
-      setTimeout(() => {
-        el.classList.add("opacity-0", "translate-y-2");
-        setTimeout(() => el.remove(), 300);
-      }, 2200);
+      el.toast.textContent = msg;
+      el.toast.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.toast.classList.add("hidden");
+      }, 2400);
     }
 
-    // =========================================================================
-    // 4. FILTERS & SORTING
-    // =========================================================================
-    function populateBrands() {
-      const select = document.getElementById("brand-filter");
-      const brands = [...new Set(catalog.map(p => p.brand))].sort((a, b) => a.localeCompare(b, "es"));
-      brands.forEach(brand => {
-        const opt = document.createElement("option");
-        opt.value = brand;
-        opt.textContent = brand;
-        select.appendChild(opt);
-      });
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function updateCategoryLabels() {
-      const counts = {
-        Todos: catalog.length,
-        Diseñador: catalog.filter(p => p.category === "Diseñador").length,
-        Árabe: catalog.filter(p => p.category === "Árabe").length,
-        Nicho: catalog.filter(p => p.category === "Nicho").length
-      };
-      document.querySelectorAll(".cat-pill").forEach(btn => {
-        const cat = btn.dataset.cat;
-        btn.textContent = cat === "Todos" ? `Todos (${counts.Todos})` : `${cat} (${counts[cat]})`;
-      });
+    function populateBrandOptions() {
+      const currentBrand = filters.brand;
+      const brands = [...new Set(perfumes.map(p => p.brand))].sort((a, b) => a.localeCompare(b, "es"));
+      el.brandFilter.innerHTML = `<option value="Todas">Todas las marcas (${brands.length})</option>` +
+        brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+      if (brands.includes(currentBrand)) {
+        el.brandFilter.value = currentBrand;
+      } else {
+        filters.brand = "Todas";
+        el.brandFilter.value = "Todas";
+      }
     }
 
-    function bindControls() {
-      const searchInput = document.getElementById("hero-search");
-      searchInput.addEventListener("input", e => {
-        state.search = e.target.value;
-        document.getElementById("clear-search-btn").classList.toggle("hidden", !state.search);
-        renderCatalog();
-      });
-
-      document.querySelectorAll(".cat-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.category = btn.dataset.cat;
-          document.querySelectorAll(".cat-pill").forEach(b => {
-            const active = b.dataset.cat === state.category;
-            b.className = active
-              ? "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-ivory-50 border border-obsidian transition whitespace-nowrap"
-              : "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-700 border border-ivory-200 hover:border-champagne-500 transition whitespace-nowrap";
-          });
-          renderCatalog();
-        });
-      });
-
-      document.getElementById("brand-filter").addEventListener("change", e => {
-        state.brand = e.target.value;
-        renderCatalog();
-      });
-
-      document.getElementById("gender-filter").addEventListener("change", e => {
-        state.gender = e.target.value;
-        renderCatalog();
-      });
-
-      document.getElementById("sort-select").addEventListener("change", e => {
-        state.sort = e.target.value;
-        renderCatalog();
-      });
-
-      document.getElementById("manager-search").addEventListener("input", e => {
-        renderManagerTable(e.target.value);
-      });
-    }
-
-    function clearSearch() {
-      document.getElementById("hero-search").value = "";
-      document.getElementById("clear-search-btn").classList.add("hidden");
-      state.search = "";
-      renderCatalog();
-    }
-
-    function resetAllFilters(e) {
-      if (e) e.preventDefault();
-      state = { search: "", category: "Todos", brand: "Todas", gender: "Todos", sort: "catalog" };
-      document.getElementById("hero-search").value = "";
-      document.getElementById("clear-search-btn").classList.add("hidden");
-      document.getElementById("brand-filter").value = "Todas";
-      document.getElementById("gender-filter").value = "Todos";
-      document.getElementById("sort-select").value = "catalog";
-
-      document.querySelectorAll(".cat-pill").forEach(b => {
-        const active = b.dataset.cat === "Todos";
-        b.className = active
-          ? "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-ivory-50 border border-obsidian transition whitespace-nowrap"
-          : "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal-700 border border-ivory-200 hover:border-champagne-500 transition whitespace-nowrap";
-      });
-
-      renderCatalog();
-    }
-
-    function getFilteredSortedCatalog() {
-      const q = normalize(state.search.trim());
-      let list = catalog.filter(p => {
-        if (state.category !== "Todos" && p.category !== state.category) return false;
-        if (state.brand !== "Todas" && p.brand !== state.brand) return false;
-        if (state.gender !== "Todos" && p.gender !== state.gender) return false;
+    function getFilteredPerfumes() {
+      const q = filters.search.trim().toLowerCase();
+      let list = perfumes.filter(p => {
+        if (filters.category !== "Todas" && p.category !== filters.category) return false;
+        if (filters.brand !== "Todas" && p.brand !== filters.brand) return false;
+        if (filters.gender !== "Todos" && p.gender !== filters.gender) return false;
         if (q) {
-          const text = normalize(`#${p.id} ref ${p.ref} ${p.name} ${p.brand} ${p.category} ${p.gender} ${p.ml}`);
-          if (!text.includes(q)) return false;
+          const hay = `${p.name} ${p.brand} ${p.category} ${p.gender} #${p.id} ref ${p.ref}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      if (state.sort === "name-asc") {
-        list.sort((a, b) => a.name.localeCompare(b.name, "es"));
-      } else if (state.sort === "price-asc") {
-        list.sort((a, b) => {
-          if (!a.price && !b.price) return a.id - b.id;
-          if (!a.price) return 1;
-          if (!b.price) return -1;
-          return a.price - b.price;
-        });
-      } else if (state.sort === "price-desc") {
-        list.sort((a, b) => {
-          if (!a.price && !b.price) return a.id - b.id;
-          if (!a.price) return 1;
-          if (!b.price) return -1;
-          return b.price - a.price;
-        });
-      } else {
-        list.sort((a, b) => a.id - b.id);
+      switch (filters.sort) {
+        case "name-asc":
+          list.sort((a, b) => a.name.localeCompare(b.name, "es"));
+          break;
+        case "brand-asc":
+          list.sort((a, b) => a.brand.localeCompare(b.brand, "es") || a.name.localeCompare(b.name, "es"));
+          break;
+        case "price-asc":
+          list.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
+          break;
+        case "price-desc":
+          list.sort((a, b) => (b.price || 0) - (a.price || 0));
+          break;
+        default:
+          list.sort((a, b) => a.id - b.id);
       }
 
       return list;
     }
 
-    // =========================================================================
-    // 5. RENDER CATALOG CARDS
-    // =========================================================================
-    function getCategoryStyle(cat) {
-      if (cat === "Nicho") return "bg-obsidian text-champagne-400 border border-champagne-500/40";
-      if (cat === "Árabe") return "bg-champagne-100 text-champagne-600 border border-champagne-500/40";
-      return "bg-ivory-100 text-charcoal-700 border border-ivory-200";
+    function getStatusBadge(status) {
+      if (status === "Agotado") {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800">Agotado</span>`;
+      }
+      if (status === "Por Encargo") {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Por Encargo</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Disponible</span>`;
     }
 
-    function getAvailabilityStyle(status) {
-      if (status === "Agotado") return "bg-red-50 text-red-700 border border-red-200";
-      if (status === "Por Encargo") return "bg-amber-50 text-amber-800 border border-amber-200";
-      return "bg-emerald-50 text-emerald-700 border border-emerald-200";
+    function buildSinglePerfumeWhatsAppUrl(p) {
+      const priceText = p.price > 0 ? formatMoney(p.price) : "A consultar";
+      const text = `Hola Fraganciasly! Quiero consultar por *${p.name}* (${p.brand}, ${p.ml}ml) — Ref #${p.id} — Precio: ${priceText}.`;
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
     }
 
     function renderCatalog() {
-      const grid = document.getElementById("catalog-grid");
-      const empty = document.getElementById("empty-state");
-      const counter = document.getElementById("results-count");
-      const clearBtn = document.getElementById("btn-clear-filters");
+      const list = getFilteredPerfumes();
+      el.heroCount.textContent = perfumes.length;
+      el.resultsCount.textContent = `Mostrando ${list.length} de ${perfumes.length} fragancias`;
 
-      const items = getFilteredSortedCatalog();
-      const filtered = state.search || state.category !== "Todos" || state.brand !== "Todas" || state.gender !== "Todos";
+      const hasActiveFilters = filters.search.trim() !== "" || filters.category !== "Todas" || filters.brand !== "Todas" || filters.gender !== "Todos";
+      el.resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
+      el.clearSearchBtn.classList.toggle("hidden", filters.search.trim() === "");
 
-      counter.textContent = `Mostrando ${items.length} de ${catalog.length} fragancias`;
-      clearBtn.classList.toggle("hidden", !filtered);
-
-      if (items.length === 0) {
-        grid.innerHTML = "";
-        empty.classList.remove("hidden");
+      if (list.length === 0) {
+        el.perfumeGrid.innerHTML = "";
+        el.emptyState.classList.remove("hidden");
         return;
       }
 
-      empty.classList.add("hidden");
-
-      grid.innerHTML = items.map(p => {
-        const cartItem = cart.find(c => c.id === p.id);
-        const qty = cartItem ? cartItem.qty : 0;
-        const isSoldOut = p.availability === "Agotado";
-        const priceLabel = formatPriceARS(p.price);
-        const directWaText = encodeURIComponent(`¡Hola *Fraganciasly*! Quisiera consultar por *${p.name}* (${p.brand} - ${p.ml}).`);
+      el.emptyState.classList.add("hidden");
+      el.perfumeGrid.innerHTML = list.map(p => {
+        const isOut = p.status === "Agotado";
+        const priceDisplay = p.price > 0
+          ? `<span class="text-lg font-bold text-obsidian">${formatMoney(p.price)}</span>`
+          : `<span class="text-sm font-semibold text-stone-500 italic">Consultar precio</span>`;
 
         return `
-          <article class="bg-white rounded-2xl border border-ivory-200 hover:border-champagne-500/80 shadow-xs hover:shadow-md transition-all p-4 sm:p-5 flex flex-col justify-between ${isSoldOut ? 'opacity-80' : ''}">
+          <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-champagne/70 hover:shadow-lg transition-all duration-200 p-5 flex flex-col justify-between">
             <div>
-              <!-- Catalog Number & Category -->
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="text-[11px] font-mono font-semibold text-charcoal-600 bg-ivory-100 px-2 py-0.5 rounded-md border border-ivory-200">
-                  #${p.id} <span class="text-charcoal-600/60">• ref ${p.ref}</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-marfil text-stone-600 border border-stone-200">
+                  #${p.id} · ref ${p.ref}
                 </span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getCategoryStyle(p.category)}">
-                  ${p.category}
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-champagne bg-obsidian px-2.5 py-1 rounded-md">
+                  ${escapeHtml(p.category)}
                 </span>
               </div>
 
-              <!-- Brand, Perfume Name, ML & Gender -->
-              <p class="text-[11px] font-bold uppercase tracking-wider text-champagne-600 truncate">
-                ${p.brand}
-              </p>
-              <h2 class="font-display text-xl sm:text-[22px] font-bold text-obsidian leading-snug mt-0.5">
-                ${p.name}
-              </h2>
+              <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">${escapeHtml(p.brand)}</p>
+              <h3 class="font-serif text-xl font-semibold text-obsidian leading-snug mt-0.5">${escapeHtml(p.name)}</h3>
 
-              <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-medium text-charcoal-700 bg-ivory-50 border border-ivory-200 px-2 py-0.5 rounded-md">
-                  ${p.ml}
-                </span>
-                <span class="text-xs text-charcoal-600 bg-ivory-50 border border-ivory-200 px-2 py-0.5 rounded-md">
-                  ${p.gender}
-                </span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${getAvailabilityStyle(p.availability)}">
-                  ${p.availability}
-                </span>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 font-medium">${p.ml}ml</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 font-medium">${escapeHtml(p.gender)}</span>
+                ${getStatusBadge(p.status)}
               </div>
             </div>
 
-            <!-- Price & Actions -->
-            <div class="mt-5 pt-3.5 border-t border-ivory-200 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-[10px] uppercase tracking-wider text-charcoal-600 block">Precio</span>
-                <span class="text-sm sm:text-base font-bold text-obsidian truncate block">
-                  ${priceLabel}
-                </span>
+            <div class="mt-5 pt-4 border-t border-stone-100">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-[11px] uppercase tracking-wider text-stone-400">Precio</span>
+                ${priceDisplay}
               </div>
 
-              <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="addToCart(${p.id})"
+                  ${isOut ? "disabled" : ""}
+                  class="flex-1 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 ${
+                    isOut
+                      ? "bg-stone-100 text-stone-400 cursor-not-allowed"
+                      : "bg-obsidian hover:bg-obsidianSoft text-marfil cursor-pointer"
+                  }"
+                >
+                  <svg class="w-4 h-4 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>${isOut ? "Sin stock" : "Agregar al carrito"}</span>
+                </button>
+
                 <a
-                  href="https://wa.me/${WHATSAPP_NUMBER}?text=${directWaText}"
+                  href="${buildSinglePerfumeWhatsAppUrl(p)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  title="Consultar este perfume por WhatsApp"
-                  class="w-9 h-9 rounded-xl bg-ivory-100 hover:bg-wa-500/15 text-wa-600 border border-ivory-200 flex items-center justify-center transition"
+                  title="Consultar por WhatsApp"
+                  class="p-2.5 rounded-xl border border-stone-200 hover:border-[#16A34A] hover:bg-emerald-50 text-[#16A34A] transition shrink-0"
                 >
                   <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219h.016c5.516 0 9.969-4.453 9.969-9.969 0-2.656-1.031-5.156-2.922-7.047-1.875-1.875-4.375-2.906-7.067-2.938zm5.828 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.281.297-.125.578.156.281.703 1.156 1.5 1.875 1.031.922 1.906 1.203 2.188 1.344.281.141.438.109.609-.063.172-.188.703-.813.891-1.094.188-.281.375-.234.625-.141.25.094 1.609.766 1.891.906.281.141.469.203.531.328.078.125.078.703-.172 1.406z" />
                   </svg>
                 </a>
-
-                ${qty === 0 ? `
-                  <button
-                    onclick="addToCart(${p.id})"
-                    ${isSoldOut ? 'disabled' : ''}
-                    class="px-3 py-2 rounded-xl ${isSoldOut ? 'bg-ivory-200 text-charcoal-600 cursor-not-allowed' : 'bg-obsidian hover:bg-charcoal-800 text-ivory-50 active:scale-95'} text-xs font-semibold transition"
-                  >
-                    ${isSoldOut ? 'Agotado' : 'Agregar al carrito'}
-                  </button>
-                ` : `
-                  <div class="inline-flex items-center bg-ivory-100 border border-champagne-500/60 rounded-xl p-0.5">
-                    <button onclick="changeCartQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-white text-obsidian font-bold text-sm flex items-center justify-center">−</button>
-                    <span class="px-2 text-xs font-bold text-obsidian">${qty}</span>
-                    <button onclick="changeCartQty(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-obsidian text-champagne-400 font-bold text-sm flex items-center justify-center">+</button>
-                  </div>
-                `}
               </div>
             </div>
           </article>
@@ -1050,306 +685,236 @@
       }).join("");
     }
 
-    // =========================================================================
-    // 6. CART & WHATSAPP CHECKOUT
-    // =========================================================================
-    function addToCart(id) {
-      const p = catalog.find(item => item.id === id);
-      if (!p || p.availability === "Agotado") return;
-
-      const found = cart.find(c => c.id === id);
-      if (found) found.qty += 1;
-      else cart.push({ id, qty: 1 });
-
-      persistCart();
-      renderCatalog();
-      renderCart();
+    function addToCart(perfumeId) {
+      const p = perfumes.find(item => item.id === perfumeId);
+      if (!p || p.status === "Agotado") return;
+      const existing = cart.find(item => item.id === perfumeId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: perfumeId, qty: 1 });
+      }
+      updateCartUI();
       showToast(`Agregado: ${p.name}`);
     }
 
-    function changeCartQty(id, delta) {
-      const idx = cart.findIndex(c => c.id === id);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-
-      persistCart();
-      renderCatalog();
-      renderCart();
+    function changeCartQty(perfumeId, delta) {
+      const item = cart.find(i => i.id === perfumeId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== perfumeId);
+      }
+      updateCartUI();
     }
 
-    function removeCartItem(id) {
-      cart = cart.filter(c => c.id !== id);
-      persistCart();
-      renderCatalog();
-      renderCart();
+    function removeCartItem(perfumeId) {
+      cart = cart.filter(i => i.id !== perfumeId);
+      updateCartUI();
     }
 
-    function clearCart() {
-      cart = [];
-      persistCart();
-      renderCatalog();
-      renderCart();
-    }
+    function buildCartWhatsAppMessage() {
+      const lines = [
+        "¡Hola *Fraganciasly*! Quiero realizar el siguiente pedido:",
+        ""
+      ];
 
-    function toggleCart(open) {
-      document.getElementById("cart-drawer").classList.toggle("hidden", !open);
-      document.body.style.overflow = open ? "hidden" : "";
-    }
-
-    function renderCart() {
-      const units = cart.reduce((sum, item) => sum + item.qty, 0);
       let subtotal = 0;
-      let hasPendingPrice = false;
+      let hasConsult = false;
 
-      const items = cart.map(item => {
-        const p = catalog.find(x => x.id === item.id);
-        if (!p) return null;
-        if (p.price > 0) subtotal += p.price * item.qty;
-        else hasPendingPrice = true;
-        return { ...p, qty: item.qty };
-      }).filter(Boolean);
+      cart.forEach((cItem, idx) => {
+        const p = perfumes.find(item => item.id === cItem.id);
+        if (!p) return;
+        const unitPrice = Number(p.price) || 0;
+        if (unitPrice > 0) {
+          const lineTotal = unitPrice * cItem.qty;
+          subtotal += lineTotal;
+          lines.push(`${idx + 1}. *${p.name}* (${p.brand}, ${p.ml}ml) x${cItem.qty} — ${formatMoney(lineTotal)}`);
+        } else {
+          hasConsult = true;
+          lines.push(`${idx + 1}. *${p.name}* (${p.brand}, ${p.ml}ml) x${cItem.qty} — _A consultar precio_`);
+        }
+      });
 
-      document.getElementById("header-cart-count").textContent = units;
-      document.getElementById("mobile-cart-badge").textContent = units;
-      document.getElementById("mobile-cart-total").textContent = subtotal > 0 ? formatPriceARS(subtotal) : "Ver carrito →";
+      lines.push("");
+      if (subtotal > 0) {
+        lines.push(`*Subtotal estimado:* ${formatMoney(subtotal)}${hasConsult ? " (+ ítems a consultar)" : ""}`);
+      } else {
+        lines.push("*Total:* A consultar según lista vigente");
+      }
 
-      const mobileBar = document.getElementById("floating-cart-bar");
-      if (units > 0) mobileBar.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
-      else mobileBar.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+      const name = el.buyerName.value.trim();
+      const delivery = el.buyerDelivery.value.trim();
+      const notes = el.buyerNotes.value.trim();
 
-      const emptyEl = document.getElementById("cart-empty");
-      const contentEl = document.getElementById("cart-content");
-      const footerEl = document.getElementById("cart-footer");
-      const listEl = document.getElementById("cart-items");
+      if (name || delivery || notes) {
+        lines.push("");
+        if (name) lines.push(`*Nombre:* ${name}`);
+        if (delivery) lines.push(`*Entrega / Zona:* ${delivery}`);
+        if (notes) lines.push(`*Notas:* ${notes}`);
+      }
 
-      if (items.length === 0) {
-        emptyEl.classList.remove("hidden");
-        contentEl.classList.add("hidden");
-        footerEl.classList.add("hidden");
+      return lines.join("\n");
+    }
+
+    function updateCartUI() {
+      cart = cart.filter(cItem => perfumes.some(p => p.id === cItem.id));
+
+      const totalUnits = cart.reduce((acc, i) => acc + i.qty, 0);
+      let subtotal = 0;
+      let hasConsult = false;
+
+      cart.forEach(cItem => {
+        const p = perfumes.find(item => item.id === cItem.id);
+        if (!p) return;
+        if (p.price > 0) {
+          subtotal += p.price * cItem.qty;
+        } else {
+          hasConsult = true;
+        }
+      });
+
+      el.cartBadge.textContent = totalUnits;
+      el.floatingCount.textContent = totalUnits;
+      el.floatingTotal.textContent = subtotal > 0 ? formatMoney(subtotal) : (hasConsult ? "A consultar" : "$0");
+      el.floatingCartBar.classList.toggle("hidden", totalUnits === 0);
+
+      if (cart.length === 0) {
+        el.cartItemsContainer.innerHTML = "";
+        el.cartEmptyMsg.classList.remove("hidden");
+        el.buyerFormSection.classList.add("hidden");
+        el.cartFooter.classList.add("hidden");
         return;
       }
 
-      emptyEl.classList.add("hidden");
-      contentEl.classList.remove("hidden");
-      footerEl.classList.remove("hidden");
+      el.cartEmptyMsg.classList.add("hidden");
+      el.buyerFormSection.classList.remove("hidden");
+      el.cartFooter.classList.remove("hidden");
 
-      listEl.innerHTML = items.map(item => {
-        const unitStr = item.price > 0 ? formatPriceARS(item.price) : "Consultar precio";
-        const lineStr = item.price > 0 ? formatPriceARS(item.price * item.qty) : "Consultar precio";
+      el.cartItemsContainer.innerHTML = cart.map(cItem => {
+        const p = perfumes.find(item => item.id === cItem.id);
+        if (!p) return "";
+        const linePrice = p.price > 0 ? formatMoney(p.price * cItem.qty) : "A consultar";
         return `
-          <div class="p-3.5 rounded-xl bg-white border border-ivory-200 flex items-start justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-champagne-600 block">${item.brand}</span>
-              <h4 class="font-semibold text-sm text-obsidian leading-snug">${item.name}</h4>
-              <p class="text-xs text-charcoal-600 mt-0.5">${item.ml} • Unitario: ${unitStr}</p>
-              <p class="text-xs font-bold text-obsidian mt-1">Subtotal: ${lineStr}</p>
+          <div class="bg-white rounded-xl p-3.5 border border-stone-200 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">${escapeHtml(p.brand)} · ${p.ml}ml</p>
+              <p class="font-serif text-lg font-semibold text-obsidian truncate">${escapeHtml(p.name)}</p>
+              <p class="text-xs font-semibold text-stone-700 mt-0.5">${linePrice}</p>
             </div>
-            <div class="flex flex-col items-end gap-2 shrink-0">
-              <button onclick="removeCartItem(${item.id})" class="text-charcoal-600 hover:text-red-600 p-1" aria-label="Quitar">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="changeCartQty(${p.id}, -1)" class="w-7 h-7 rounded-lg border border-stone-300 hover:bg-stone-100 text-sm font-bold flex items-center justify-center cursor-pointer">-</button>
+              <span class="w-6 text-center text-sm font-bold">${cItem.qty}</span>
+              <button onclick="changeCartQty(${p.id}, 1)" class="w-7 h-7 rounded-lg border border-stone-300 hover:bg-stone-100 text-sm font-bold flex items-center justify-center cursor-pointer">+</button>
+              <button onclick="removeCartItem(${p.id})" class="ml-1 p-1.5 text-stone-400 hover:text-red-600 transition cursor-pointer" title="Quitar">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
                 </svg>
               </button>
-              <div class="inline-flex items-center bg-ivory-100 border border-ivory-200 rounded-lg p-0.5">
-                <button onclick="changeCartQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white text-obsidian font-bold text-xs flex items-center justify-center">−</button>
-                <span class="px-2 text-xs font-bold">${item.qty}</span>
-                <button onclick="changeCartQty(${item.id}, 1)" class="w-6 h-6 rounded bg-obsidian text-champagne-400 font-bold text-xs flex items-center justify-center">+</button>
-              </div>
             </div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("cart-units-label").textContent = `${units} ${units === 1 ? "unidad" : "unidades"}`;
-      document.getElementById("cart-subtotal-label").textContent = subtotal > 0
-        ? `${formatPriceARS(subtotal)}${hasPendingPrice ? " + consultar" : ""}`
-        : "Consultar precio";
-      document.getElementById("cart-pending-note").classList.toggle("hidden", !hasPendingPrice);
+      el.cartTotalUnits.textContent = totalUnits;
+      el.cartSubtotal.textContent = subtotal > 0 ? formatMoney(subtotal) : "A consultar";
+      el.cartConsultNote.classList.toggle("hidden", !hasConsult);
+
+      const message = buildCartWhatsAppMessage();
+      el.whatsappCheckoutLink.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
     }
 
-    function finishOrderWhatsApp() {
-      if (cart.length === 0) return;
+    function openCart() {
+      updateCartUI();
+      el.cartModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
 
-      const name = document.getElementById("order-name").value.trim();
-      const delivery = document.getElementById("order-delivery").value;
-      const notes = document.getElementById("order-notes").value.trim();
+    function closeCart() {
+      el.cartModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
 
-      let totalUnits = 0;
-      let subtotal = 0;
-      let hasPendingPrice = false;
-
-      const lines = [
-        "¡Hola *Fraganciasly*! 👋 Quiero realizar el siguiente pedido:",
-        ""
-      ];
-
-      cart.forEach((item, idx) => {
-        const p = catalog.find(x => x.id === item.id);
-        if (!p) return;
-        totalUnits += item.qty;
-
-        let priceDetail = "Consultar precio";
-        if (p.price > 0) {
-          const lineTotal = p.price * item.qty;
-          subtotal += lineTotal;
-          priceDetail = `${formatPriceARS(p.price)} c/u (Subtotal: ${formatPriceARS(lineTotal)})`;
-        } else {
-          hasPendingPrice = true;
-        }
-
-        lines.push(`${idx + 1}. *${p.name}* (${p.brand}) — ${p.ml}`);
-        lines.push(`   • Cantidad: ${item.qty} | ${priceDetail}`);
+    function resetFilters() {
+      filters = { search: "", category: "Todas", brand: "Todas", gender: "Todos", sort: filters.sort };
+      el.searchInput.value = "";
+      el.brandFilter.value = "Todas";
+      el.genderFilter.value = "Todos";
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        const active = btn.dataset.category === "Todas";
+        btn.classList.toggle("bg-obsidian", active);
+        btn.classList.toggle("text-marfil", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-stone-700", !active);
+        btn.classList.toggle("border", !active);
+        btn.classList.toggle("border-stone-300", !active);
       });
-
-      lines.push("");
-      lines.push(`🧴 *Total de unidades:* ${totalUnits}`);
-      lines.push(`💵 *Total:* ${subtotal > 0 ? `${formatPriceARS(subtotal)}${hasPendingPrice ? " (+ ítems a consultar)" : ""}` : "A consultar"}`);
-
-      if (name || delivery || notes) {
-        lines.push("");
-        lines.push("📋 *Datos del cliente:*");
-        if (name) lines.push(`• Nombre: ${name}`);
-        if (delivery) lines.push(`• Entrega: ${delivery}`);
-        if (notes) lines.push(`• Notas: ${notes}`);
-      }
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    // =========================================================================
-    // 7. MANAGER MODAL (PRICES, ML, AVAILABILITY & CSV)
-    // =========================================================================
-    function openManagerModal() {
-      document.getElementById("manager-modal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      renderManagerTable(document.getElementById("manager-search").value);
-    }
-
-    function closeManagerModal() {
-      document.getElementById("manager-modal").classList.add("hidden");
-      document.body.style.overflow = "";
       renderCatalog();
-      renderCart();
     }
 
-    function renderManagerTable(query = "") {
-      const tbody = document.getElementById("manager-table-body");
-      const q = normalize(query.trim());
+    el.searchInput.addEventListener("input", e => {
+      filters.search = e.target.value;
+      renderCatalog();
+    });
 
-      const rows = catalog.filter(p => {
-        if (!q) return true;
-        return normalize(`#${p.id} ${p.name} ${p.brand} ${p.category} ${p.availability}`).includes(q);
+    el.clearSearchBtn.addEventListener("click", () => {
+      filters.search = "";
+      el.searchInput.value = "";
+      renderCatalog();
+    });
+
+    el.categoryPills.addEventListener("click", e => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      filters.category = btn.dataset.category;
+      document.querySelectorAll(".cat-pill").forEach(pill => {
+        const active = pill === btn;
+        pill.classList.toggle("bg-obsidian", active);
+        pill.classList.toggle("text-marfil", active);
+        pill.classList.toggle("bg-white", !active);
+        pill.classList.toggle("text-stone-700", !active);
+        pill.classList.toggle("border", !active);
+        pill.classList.toggle("border-stone-300", !active);
       });
+      renderCatalog();
+    });
 
-      tbody.innerHTML = rows.map(p => `
-        <tr class="hover:bg-ivory-50">
-          <td class="py-2.5 px-3 sm:px-4 font-mono text-xs text-charcoal-600">#${p.id}</td>
-          <td class="py-2.5 px-3 sm:px-4">
-            <div class="font-semibold text-obsidian">${p.name}</div>
-            <div class="text-xs text-charcoal-600">${p.brand} • ${p.category}</div>
-          </td>
-          <td class="py-2.5 px-3 sm:px-4">
-            <input
-              type="text"
-              value="${p.ml}"
-              onchange="updateField(${p.id}, 'ml', this.value)"
-              class="w-24 px-2 py-1 rounded-lg border border-ivory-200 bg-ivory-50 focus:bg-white focus:border-champagne-500 text-xs font-medium text-obsidian focus:outline-none"
-            />
-          </td>
-          <td class="py-2.5 px-3 sm:px-4">
-            <select
-              onchange="updateField(${p.id}, 'availability', this.value)"
-              class="w-32 px-2 py-1 rounded-lg border border-ivory-200 bg-ivory-50 focus:bg-white focus:border-champagne-500 text-xs font-medium text-obsidian focus:outline-none"
-            >
-              <option value="Disponible" ${p.availability === "Disponible" ? "selected" : ""}>Disponible</option>
-              <option value="Por Encargo" ${p.availability === "Por Encargo" ? "selected" : ""}>Por Encargo</option>
-              <option value="Agotado" ${p.availability === "Agotado" ? "selected" : ""}>Agotado</option>
-            </select>
-          </td>
-          <td class="py-2.5 px-3 sm:px-4 text-right">
-            <input
-              type="number"
-              min="0"
-              step="100"
-              value="${p.price || ''}"
-              placeholder="0"
-              onchange="updateField(${p.id}, 'price', this.value)"
-              class="w-28 px-2.5 py-1 rounded-lg border border-ivory-200 bg-ivory-50 focus:bg-white focus:border-champagne-500 text-right font-semibold text-xs sm:text-sm text-obsidian focus:outline-none"
-            />
-          </td>
-        </tr>
-      `).join("");
-    }
+    el.brandFilter.addEventListener("change", e => {
+      filters.brand = e.target.value;
+      renderCatalog();
+    });
 
-    function updateField(id, field, val) {
-      const target = catalog.find(p => p.id === id);
-      if (!target) return;
-      if (field === "price") {
-        target.price = Math.max(0, Number(val) || 0);
-      } else if (field === "ml") {
-        target.ml = (val || "").trim() || "100ml";
-      } else if (field === "availability") {
-        target.availability = val;
-      }
-      saveCustomizations();
-    }
+    el.genderFilter.addEventListener("change", e => {
+      filters.gender = e.target.value;
+      renderCatalog();
+    });
 
-    function exportCatalogCSV() {
-      const headers = "Numero;Ref;Perfume;Marca;Categoria;Genero;Presentacion;Disponibilidad;Precio_ARS";
-      const lines = catalog.map(p =>
-        `${p.id};${p.ref};"${p.name.replace(/"/g, '""')}";"${p.brand}";"${p.category}";"${p.gender}";"${p.ml}";"${p.availability}";${p.price || 0}`
-      );
-      const csv = "\uFEFF" + [headers, ...lines].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Fraganciasly_Catalogo_174.csv";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("CSV exportado correctamente");
-    }
+    el.sortSelect.addEventListener("change", e => {
+      filters.sort = e.target.value;
+      renderCatalog();
+    });
 
-    function importCatalogCSV(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const rows = e.target.result.split(/\r?\n/).filter(Boolean);
-        let updated = 0;
-        rows.forEach((row, i) => {
-          if (i === 0 && row.toLowerCase().includes("perfume")) return;
-          const sep = row.includes(";") ? ";" : ",";
-          const cols = row.split(sep).map(c => c.replace(/^"|"$/g, "").trim());
-          if (cols.length >= 2) {
-            const id = Number(cols[0]);
-            const price = Number(cols[cols.length - 1].replace(/[^0-9.]/g, ""));
-            const target = catalog.find(p => p.id === id);
-            if (target && !isNaN(price)) {
-              target.price = Math.max(0, price);
-              if (cols.length >= 8) {
-                if (cols[6]) target.ml = cols[6];
-                if (["Disponible", "Por Encargo", "Agotado"].includes(cols[7])) {
-                  target.availability = cols[7];
-                }
-              }
-              updated++;
-            }
-          }
-        });
-        saveCustomizations();
-        renderManagerTable(document.getElementById("manager-search").value);
-        showToast(`${updated} fragancias actualizadas desde CSV`);
-        event.target.value = "";
-      };
-      reader.readAsText(file, "UTF-8");
-    }
+    el.resetFiltersBtn.addEventListener("click", resetFilters);
+    el.emptyResetBtn.addEventListener("click", resetFilters);
 
-    window.addEventListener("DOMContentLoaded", init);
+    el.openCartBtn.addEventListener("click", openCart);
+    el.floatingCartBtn.addEventListener("click", openCart);
+    el.closeCartBtn.addEventListener("click", closeCart);
+    el.cartBackdrop.addEventListener("click", closeCart);
+
+    el.clearCartBtn.addEventListener("click", () => {
+      cart = [];
+      updateCartUI();
+    });
+
+    [el.buyerName, el.buyerDelivery, el.buyerNotes].forEach(input => {
+      input.addEventListener("input", updateCartUI);
+    });
+
+    populateBrandOptions();
+    renderCatalog();
+    updateCartUI();
   </script>
 </body>
 </html>
